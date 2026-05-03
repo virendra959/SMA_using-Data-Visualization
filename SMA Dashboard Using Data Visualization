@@ -1,0 +1,41 @@
+##Google colab setup:
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+##Sample Social Media Dataset:
+
+data = {
+    "Platform": ["Instagram", "Facebook", "Twitter", "Instagram", "Facebook", "Twitter", "Instagram"],
+    "Likes": [120, 80, 45, 200, 150, 60, 300],
+    "Comments": [30, 20, 10, 50, 35, 15, 70],
+    "Shares": [15, 10, 5, 25, 20, 8, 40],
+    "Month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+## Dashboard Style 
+
+
+plt.figure(figsize=(12,8))
+
+plt.subplot(2,2,1)
+sns.barplot(x="Platform", y="Likes", data=df)
+plt.title("Likes per Platform")
+
+plt.subplot(2,2,2)
+sns.lineplot(x="Month", y="Likes", hue="Platform", data=df)
+plt.title("Monthly Trend")
+
+plt.subplot(2,2,3)
+engagement = df[["Likes", "Comments", "Shares"]].sum()
+plt.pie(engagement, labels=engagement.index, autopct='%1.1f%%')
+
+plt.subplot(2,2,4)
+sns.heatmap(df[["Likes", "Comments", "Shares"]].corr(), annot=True)
+
+plt.tight_layout()
+plt.show()
